@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kanban Pro is a clean, simple workspace for keeping your team tasks on track."
+    />
+    <title>My Task Board | Kanban Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#main-content" aria-label="Kanban Pro home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="4" width="7" height="16" rx="2" />
+            <rect x="13.5" y="4" width="7" height="10" rx="2" />
+          </svg>
+        </span>
+        <span>Kanban<span class="brand-light">Pro</span></span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="workspace-switcher" aria-label="Current workspace: Product team">
+          <span class="workspace-icon" aria-hidden="true">P</span>
+          <span class="workspace-copy">
+            <span class="workspace-caption">WORKSPACE</span>
+            <span class="workspace-name">Product team</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" />
+          </svg>
+        </div>
+        <div class="profile" aria-label="Signed in as Alex Morgan">
+          <span class="avatar" aria-hidden="true">AM</span>
+          <span class="profile-name">Alex Morgan</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="board-intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> PRODUCT TEAM / PROJECTS</div>
+          <h1 id="page-title">My Task Board</h1>
+          <p>Keep your projects moving. Here’s what’s on the team’s plate.</p>
+        </div>
+        <div class="task-total" aria-label="6 total tasks">
+          <span class="total-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M6 4.5h9M6 8.5h9M6 12.5h6M3.5 4.5h.01M3.5 8.5h.01M3.5 12.5h.01" />
+            </svg>
+          </span>
+          <span><strong>06</strong><small>total tasks</small></span>
+        </div>
+      </section>
+
+      <section class="quick-add" aria-labelledby="quick-add-title">
+        <div class="quick-add-heading">
+          <span class="quick-add-icon" aria-hidden="true">+</span>
+          <div>
+            <h2 id="quick-add-title">Quick add</h2>
+            <p>Capture a task for your board</p>
+          </div>
+        </div>
+        <div class="task-form" role="group" aria-label="Add a task">
+          <div class="form-field title-field">
+            <label for="task-title">Task title</label>
+            <input id="task-title" name="task-title" type="text" placeholder="e.g. Prepare project brief" />
+          </div>
+          <div class="form-field priority-field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <button class="add-button" type="button">
+            <span aria-hidden="true">+</span> Add task
+          </button>
+        </div>
+      </section>
+
+      <section class="kanban-board" aria-label="Task board">
+        <section class="board-column todo-column" aria-labelledby="todo-heading">
+          <header class="column-header">
+            <div class="column-title-group">
+              <span class="column-indicator" aria-hidden="true"></span>
+              <h2 id="todo-heading">To Do</h2>
+              <span class="column-count" aria-label="2 tasks">02</span>
+            </div>
+            <button class="column-menu" type="button" aria-label="To Do column options">•••</button>
+          </header>
+          <div class="task-list">
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">WEBSITE</span>
+                <button class="card-menu" type="button" aria-label="Design landing page options">•••</button>
+              </div>
+              <h3>Design landing page</h3>
+              <p class="task-description">Create a fresh first impression for our product launch.</p>
+              <div class="task-meta">
+                <span class="priority priority-high"><span></span>High</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 20</span>
+              </div>
+            </article>
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">RESEARCH</span>
+                <button class="card-menu" type="button" aria-label="Research competitors options">•••</button>
+              </div>
+              <h3>Research competitors</h3>
+              <p class="task-description">Compare key features and positioning across the market.</p>
+              <div class="task-meta">
+                <span class="priority priority-medium"><span></span>Medium</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 22</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="board-column progress-column" aria-labelledby="progress-heading">
+          <header class="column-header">
+            <div class="column-title-group">
+              <span class="column-indicator" aria-hidden="true"></span>
+              <h2 id="progress-heading">In Progress</h2>
+              <span class="column-count" aria-label="2 tasks">02</span>
+            </div>
+            <button class="column-menu" type="button" aria-label="In Progress column options">•••</button>
+          </header>
+          <div class="task-list">
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">DEVELOPMENT</span>
+                <button class="card-menu" type="button" aria-label="Develop dashboard UI options">•••</button>
+              </div>
+              <h3>Develop dashboard UI</h3>
+              <p class="task-description">Build the core workspace and task overview screens.</p>
+              <div class="task-meta">
+                <span class="priority priority-high"><span></span>High</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 19</span>
+              </div>
+            </article>
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">DESIGN</span>
+                <button class="card-menu" type="button" aria-label="Create wireframes options">•••</button>
+              </div>
+              <h3>Create wireframes</h3>
+              <p class="task-description">Map out the main user flows before visual design.</p>
+              <div class="task-meta">
+                <span class="priority priority-medium"><span></span>Medium</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 21</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="board-column done-column" aria-labelledby="done-heading">
+          <header class="column-header">
+            <div class="column-title-group">
+              <span class="column-indicator" aria-hidden="true"></span>
+              <h2 id="done-heading">Done</h2>
+              <span class="column-count" aria-label="2 tasks">02</span>
+            </div>
+            <button class="column-menu" type="button" aria-label="Done column options">•••</button>
+          </header>
+          <div class="task-list">
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">FOUNDATION</span>
+                <button class="card-menu" type="button" aria-label="Set up project repository options">•••</button>
+              </div>
+              <h3>Set up project repository</h3>
+              <p class="task-description">Initialize version control and organize project files.</p>
+              <div class="task-meta">
+                <span class="priority priority-low"><span></span>Low</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 15</span>
+              </div>
+            </article>
+            <article class="task-card">
+              <div class="card-topline">
+                <span class="task-category">PLANNING</span>
+                <button class="card-menu" type="button" aria-label="Define project requirements options">•••</button>
+              </div>
+              <h3>Define project requirements</h3>
+              <p class="task-description">Align on the goals, scope, and needs for this project.</p>
+              <div class="task-meta">
+                <span class="priority priority-low"><span></span>Low</span>
+                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 14</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+      <footer class="page-footer">A little progress each day adds up. <span>✦</span></footer>
+    </main>
+  </body>
+</html>
