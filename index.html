@@ -60,7 +60,7 @@
               <path d="M6 4.5h9M6 8.5h9M6 12.5h6M3.5 4.5h.01M3.5 8.5h.01M3.5 12.5h.01" />
             </svg>
           </span>
-          <span><strong>06</strong><small>total tasks</small></span>
+          <span><strong id="total-task-count">06</strong><small>total tasks</small></span>
         </div>
       </section>
 
@@ -72,7 +72,7 @@
             <p>Capture a task for your board</p>
           </div>
         </div>
-        <div class="task-form" role="group" aria-label="Add a task">
+        <form class="task-form" aria-label="Add a task">
           <div class="form-field title-field">
             <label for="task-title">Task title</label>
             <input id="task-title" name="task-title" type="text" placeholder="e.g. Prepare project brief" />
@@ -85,10 +85,10 @@
               <option value="high">High</option>
             </select>
           </div>
-          <button class="add-button" type="button">
+          <button class="add-button" type="submit">
             <span aria-hidden="true">+</span> Add task
           </button>
-        </div>
+        </form>
       </section>
 
       <section class="kanban-board" aria-label="Task board">
@@ -97,36 +97,11 @@
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="todo-heading">To Do</h2>
-              <span class="column-count" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="todo" aria-label="2 tasks">02</span>
             </div>
             <button class="column-menu" type="button" aria-label="To Do column options">•••</button>
           </header>
-          <div class="task-list">
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">WEBSITE</span>
-                <button class="card-menu" type="button" aria-label="Design landing page options">•••</button>
-              </div>
-              <h3>Design landing page</h3>
-              <p class="task-description">Create a fresh first impression for our product launch.</p>
-              <div class="task-meta">
-                <span class="priority priority-high"><span></span>High</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 20</span>
-              </div>
-            </article>
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">RESEARCH</span>
-                <button class="card-menu" type="button" aria-label="Research competitors options">•••</button>
-              </div>
-              <h3>Research competitors</h3>
-              <p class="task-description">Compare key features and positioning across the market.</p>
-              <div class="task-meta">
-                <span class="priority priority-medium"><span></span>Medium</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 22</span>
-              </div>
-            </article>
-          </div>
+          <div class="task-list" data-task-list="todo" aria-live="polite"></div>
         </section>
 
         <section class="board-column progress-column" aria-labelledby="progress-heading">
@@ -134,36 +109,11 @@
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="progress-heading">In Progress</h2>
-              <span class="column-count" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="doing" aria-label="2 tasks">02</span>
             </div>
             <button class="column-menu" type="button" aria-label="In Progress column options">•••</button>
           </header>
-          <div class="task-list">
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">DEVELOPMENT</span>
-                <button class="card-menu" type="button" aria-label="Develop dashboard UI options">•••</button>
-              </div>
-              <h3>Develop dashboard UI</h3>
-              <p class="task-description">Build the core workspace and task overview screens.</p>
-              <div class="task-meta">
-                <span class="priority priority-high"><span></span>High</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 19</span>
-              </div>
-            </article>
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">DESIGN</span>
-                <button class="card-menu" type="button" aria-label="Create wireframes options">•••</button>
-              </div>
-              <h3>Create wireframes</h3>
-              <p class="task-description">Map out the main user flows before visual design.</p>
-              <div class="task-meta">
-                <span class="priority priority-medium"><span></span>Medium</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 21</span>
-              </div>
-            </article>
-          </div>
+          <div class="task-list" data-task-list="doing" aria-live="polite"></div>
         </section>
 
         <section class="board-column done-column" aria-labelledby="done-heading">
@@ -171,36 +121,11 @@
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="done-heading">Done</h2>
-              <span class="column-count" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="done" aria-label="2 tasks">02</span>
             </div>
             <button class="column-menu" type="button" aria-label="Done column options">•••</button>
           </header>
-          <div class="task-list">
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">FOUNDATION</span>
-                <button class="card-menu" type="button" aria-label="Set up project repository options">•••</button>
-              </div>
-              <h3>Set up project repository</h3>
-              <p class="task-description">Initialize version control and organize project files.</p>
-              <div class="task-meta">
-                <span class="priority priority-low"><span></span>Low</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 15</span>
-              </div>
-            </article>
-            <article class="task-card">
-              <div class="card-topline">
-                <span class="task-category">PLANNING</span>
-                <button class="card-menu" type="button" aria-label="Define project requirements options">•••</button>
-              </div>
-              <h3>Define project requirements</h3>
-              <p class="task-description">Align on the goals, scope, and needs for this project.</p>
-              <div class="task-meta">
-                <span class="priority priority-low"><span></span>Low</span>
-                <span class="due-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="9" rx="1.5"/><path d="M5.5 2.5v3M10.5 2.5v3M2.5 7h11"/></svg>Dec 14</span>
-              </div>
-            </article>
-          </div>
+          <div class="task-list" data-task-list="done" aria-live="polite"></div>
         </section>
       </section>
       <footer class="page-footer">A little progress each day adds up. <span>✦</span></footer>
