@@ -1,13 +1,15 @@
 # Kanban Pro
 
-A polished, beginner-friendly Kanban task management dashboard built as the Week 1 internship project. It presents a team's work in three clear stages: To Do, In Progress, and Done.
+A polished, beginner-friendly Kanban task management dashboard built for the SkillMe internship. It presents a team's work in three clear stages: To Do, In Progress, and Done.
 
 ## Features
 
 - Premium SaaS-inspired dashboard with workspace branding and profile placeholder
 - Three-column task board with two sample tasks per status
-- Task title, summary, priority, and due date on every card
-- Quick-add form layout with task title and priority fields (visual only)
+- Task title, summary, category, priority, and optional due date on every card
+- Add, edit, move, and confirm-delete tasks
+- Task data saved in browser localStorage
+- Quick-add form validation and success notifications
 - Responsive layout that stacks the board on screens 700px wide and below
 - Accessible labels, semantic HTML, and visible keyboard focus states
 
@@ -15,7 +17,7 @@ A polished, beginner-friendly Kanban task management dashboard built as the Week
 
 - HTML5
 - CSS3, including CSS Grid and custom properties
-- JavaScript placeholder (no functionality implemented)
+- Vanilla JavaScript
 - DM Sans and Inter web fonts
 
 ## Folder structure
@@ -38,4 +40,4 @@ An internet connection is needed to load the optional Google Fonts; system sans-
 
 ## Current development status
 
-**Week 1: Static UI** — The dashboard and task board are presentation-only. Adding tasks, drag-and-drop, filtering, and other interactive behavior are intentionally not implemented.
+**Week 2: Interactive task board** — Tasks can be created, edited, moved, and deleted. Changes persist in this browser using localStorage. No backend, drag-and-drop, or filtering is implemented.
