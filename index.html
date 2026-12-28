@@ -54,13 +54,13 @@
           <h1 id="page-title">My Task Board</h1>
           <p>Keep your projects moving. Here’s what’s on the team’s plate.</p>
         </div>
-        <div class="task-total" aria-label="6 total tasks">
+        <div class="task-total" aria-label="0 total tasks">
           <span class="total-icon" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none">
               <path d="M6 4.5h9M6 8.5h9M6 12.5h6M3.5 4.5h.01M3.5 8.5h.01M3.5 12.5h.01" />
             </svg>
           </span>
-          <span><strong id="total-task-count">06</strong><small>total tasks</small></span>
+          <span><strong id="total-task-count">00</strong><small>total tasks</small></span>
         </div>
       </section>
 
@@ -110,13 +110,26 @@
         </form>
       </section>
 
+      <section class="board-tools" aria-label="Board tools">
+        <label class="search-field" for="task-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" /><path d="m13.2 13.2 4 4" /></svg>
+          <input id="task-search" type="search" placeholder="Search tasks by title" autocomplete="off" />
+          <button class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </label>
+        <button class="import-button" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 11.5v4A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-4" /></svg>
+          <span>Import Sample Tasks</span>
+        </button>
+      </section>
+
       <section class="kanban-board" aria-label="Task board">
+        <p class="search-empty" role="status" hidden>No tasks match your search.</p>
         <section class="board-column todo-column" aria-labelledby="todo-heading">
           <header class="column-header">
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="todo-heading">To Do</h2>
-              <span class="column-count" data-count="todo" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="todo" aria-label="0 tasks">00</span>
             </div>
             <button class="column-menu" type="button" aria-label="To Do column options">•••</button>
           </header>
@@ -128,7 +141,7 @@
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="progress-heading">In Progress</h2>
-              <span class="column-count" data-count="doing" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="doing" aria-label="0 tasks">00</span>
             </div>
             <button class="column-menu" type="button" aria-label="In Progress column options">•••</button>
           </header>
@@ -140,7 +153,7 @@
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
               <h2 id="done-heading">Done</h2>
-              <span class="column-count" data-count="done" aria-label="2 tasks">02</span>
+              <span class="column-count" data-count="done" aria-label="0 tasks">00</span>
             </div>
             <button class="column-menu" type="button" aria-label="Done column options">•••</button>
           </header>

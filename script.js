@@ -3,7 +3,7 @@ const taskStorageKey = 'kanban-pro-tasks';
 const validPriorities = ['high', 'medium', 'low'];
 const validCategories = ['Development', 'Design', 'Research', 'Planning', 'Marketing', 'Other'];
 
-// These six tasks are used the first time the board opens in this browser.
+// Kept as reference examples; a new board starts empty until tasks are added or imported.
 const sampleTasks = [
   {
     id: 1,
@@ -61,32 +61,46 @@ const sampleTasks = [
   },
 ];
 
+let storageRecoveryMessage = '';
+
+function isValidStoredTask(task) {
+  return Boolean(
+    task &&
+    Number.isFinite(Number(task.id)) &&
+    typeof task.title === 'string' &&
+    typeof task.description === 'string' &&
+    typeof task.category === 'string' &&
+    validPriorities.includes(task.priority) &&
+    statuses.includes(task.status) &&
+    typeof task.dueDate === 'string' &&
+    (task.importSource === undefined || task.importSource === 'jsonplaceholder') &&
+    (task.sourceId === undefined || Number.isFinite(Number(task.sourceId))),
+  );
+}
+
 function loadTasks() {
   try {
     const savedTasks = localStorage.getItem(taskStorageKey);
-    if (!savedTasks) return [...sampleTasks];
+    if (savedTasks === null) return [];
 
     const parsedTasks = JSON.parse(savedTasks);
-    if (
-      Array.isArray(parsedTasks) &&
-      parsedTasks.every((task) =>
-        task &&
-        Number.isFinite(Number(task.id)) &&
-        typeof task.title === 'string' &&
-        typeof task.description === 'string' &&
-        typeof task.category === 'string' &&
-        validPriorities.includes(task.priority) &&
-        statuses.includes(task.status) &&
-        typeof task.dueDate === 'string'
-      )
-    ) {
+    if (Array.isArray(parsedTasks) && parsedTasks.every(isValidStoredTask)) {
       return parsedTasks;
     }
+
+    storageRecoveryMessage = 'Saved task data was invalid and has been reset.';
+    localStorage.removeItem(taskStorageKey);
   } catch (error) {
-    console.warn('Saved tasks could not be loaded. Starting with the sample tasks.', error);
+    console.warn('Saved tasks could not be loaded. Starting with an empty board.', error);
+    storageRecoveryMessage = 'Saved task data could not be read. Starting with an empty board.';
+    try {
+      localStorage.removeItem(taskStorageKey);
+    } catch (cleanupError) {
+      console.warn('Invalid saved task data could not be cleared.', cleanupError);
+    }
   }
 
-  return [...sampleTasks];
+  return [];
 }
 
 let tasks = loadTasks();
@@ -97,6 +111,10 @@ const board = document.querySelector('.kanban-board');
 const taskForm = document.querySelector('.task-form');
 const titleInput = document.querySelector('#task-title');
 const totalTaskCount = document.querySelector('#total-task-count');
+const searchInput = document.querySelector('#task-search');
+const searchClearButton = document.querySelector('.search-clear');
+const searchEmptyMessage = document.querySelector('.search-empty');
+const importButton = document.querySelector('.import-button');
 const taskDialog = document.querySelector('.task-dialog');
 const editTaskForm = document.querySelector('#edit-task-form');
 const toast = document.querySelector('.toast');
@@ -190,8 +208,13 @@ function createTaskCard(task, statusIndex) {
 }
 
 function render() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const visibleTasks = query
+    ? tasks.filter((task) => task.title.toLocaleLowerCase().includes(query))
+    : tasks;
+
   statuses.forEach((status) => {
-    const columnTasks = tasks.filter((task) => task.status === status);
+    const columnTasks = visibleTasks.filter((task) => task.status === status);
     const taskList = document.querySelector(`[data-task-list="${status}"]`);
     const count = document.querySelector(`[data-count="${status}"]`);
 
@@ -205,11 +228,71 @@ function render() {
     );
   });
 
-  totalTaskCount.textContent = String(tasks.length).padStart(2, '0');
+  totalTaskCount.textContent = String(visibleTasks.length).padStart(2, '0');
   totalTaskCount.parentElement.parentElement.setAttribute(
     'aria-label',
-    `${tasks.length} total ${tasks.length === 1 ? 'task' : 'tasks'}`,
+    `${visibleTasks.length} ${query ? 'matching ' : 'total '}${visibleTasks.length === 1 ? 'task' : 'tasks'}`,
   );
+  searchClearButton.hidden = searchInput.value.length === 0;
+  searchEmptyMessage.hidden = !query || visibleTasks.length > 0;
+}
+
+async function importSampleTasks() {
+  if (importButton.disabled) return;
+
+  importButton.disabled = true;
+  importButton.querySelector('span').textContent = 'Importing…';
+
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5');
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+
+    const importedItems = await response.json();
+    if (
+      !Array.isArray(importedItems) ||
+      !importedItems.every((item) =>
+        item && Number.isFinite(Number(item.id)) && typeof item.title === 'string' &&
+        typeof item.completed === 'boolean'
+      )
+    ) {
+      throw new Error('The sample task response was invalid.');
+    }
+
+    const existingSourceIds = new Set(
+      tasks
+        .filter((task) => task.importSource === 'jsonplaceholder')
+        .map((task) => String(task.sourceId)),
+    );
+    const newTasks = importedItems
+      .filter((item) => !existingSourceIds.has(String(item.id)))
+      .map((item) => ({
+        id: nextTaskId++,
+        title: item.title.trim() || `Imported task ${item.id}`,
+        description: 'Imported from JSONPlaceholder sample tasks.',
+        category: 'Other',
+        priority: 'medium',
+        status: item.completed ? 'done' : 'todo',
+        dueDate: '',
+        importSource: 'jsonplaceholder',
+        sourceId: Number(item.id),
+      }));
+
+    if (newTasks.length === 0) {
+      showToast('These sample tasks are already on your board.');
+      return;
+    }
+
+    tasks.push(...newTasks);
+    saveTasks();
+    render();
+    showToast(`${newTasks.length} sample ${newTasks.length === 1 ? 'task' : 'tasks'} imported.`);
+  } catch (error) {
+    console.warn('Sample tasks could not be imported.', error);
+    showToast('Import failed. Check your connection and try again.');
+  } finally {
+    importButton.disabled = false;
+    importButton.querySelector('span').textContent = 'Import Sample Tasks';
+  }
 }
 
 function validateTaskForm(form) {
@@ -301,6 +384,13 @@ function editTask(event) {
 
 taskForm.addEventListener('submit', addTask);
 editTaskForm.addEventListener('submit', editTask);
+searchInput.addEventListener('input', render);
+searchClearButton.addEventListener('click', () => {
+  searchInput.value = '';
+  render();
+  searchInput.focus();
+});
+importButton.addEventListener('click', importSampleTasks);
 
 document.querySelectorAll('.task-form, .dialog-form').forEach((form) => {
   form.addEventListener('input', (event) => {
@@ -348,3 +438,4 @@ taskDialog.addEventListener('click', (event) => {
 taskDialog.addEventListener('close', () => titleInput.focus());
 
 render();
+if (storageRecoveryMessage) showToast(storageRecoveryMessage);
