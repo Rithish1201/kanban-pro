@@ -118,6 +118,7 @@ const importButton = document.querySelector('.import-button');
 const taskDialog = document.querySelector('.task-dialog');
 const editTaskForm = document.querySelector('#edit-task-form');
 const toast = document.querySelector('.toast');
+let draggedTaskId = null;
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => {
@@ -189,7 +190,7 @@ function createTaskCard(task, statusIndex) {
     : '';
 
   return `
-    <article class="task-card" data-id="${safeId}">
+    <article class="task-card" data-id="${safeId}" draggable="true" aria-label="${safeTitle}. Use the Move left and Move right buttons to change its column.">
       <div class="card-topline"><span class="task-category">${escapeHTML(task.category)}</span></div>
       <h3>${safeTitle}</h3>
       <p class="task-description">${escapeHTML(task.description)}</p>
@@ -427,6 +428,87 @@ board.addEventListener('click', (event) => {
   saveTasks();
   render();
 });
+
+board.addEventListener('dragstart', (event) => {
+  const card = event.target.closest('.task-card[data-id]');
+  if (!card || !board.contains(card) || !event.dataTransfer) return;
+
+  const task = tasks.find((item) => String(item.id) === card.dataset.id);
+  if (!task || !statuses.includes(task.status)) {
+    event.preventDefault();
+    return;
+  }
+
+  draggedTaskId = String(task.id);
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', draggedTaskId);
+  card.classList.add('is-dragging');
+});
+
+board.addEventListener('dragover', (event) => {
+  const column = event.target.closest('.board-column[data-status]');
+  const task = tasks.find((item) => String(item.id) === draggedTaskId);
+  if (!column || !board.contains(column) || !statuses.includes(column.dataset.status) || !task) return;
+
+  event.preventDefault();
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+  clearDropHighlights();
+  column.classList.add('is-drag-over');
+});
+
+board.addEventListener('dragleave', (event) => {
+  const column = event.target.closest('.board-column[data-status]');
+  if (!column || !board.contains(column)) return;
+  if (event.relatedTarget && column.contains(event.relatedTarget)) return;
+  column.classList.remove('is-drag-over');
+});
+
+board.addEventListener('drop', (event) => {
+  const column = event.target.closest('.board-column[data-status]');
+  if (!column || !board.contains(column)) return;
+
+  event.preventDefault();
+  const droppedTaskId = event.dataTransfer?.getData('text/plain');
+  const taskId = droppedTaskId || draggedTaskId;
+  const targetStatus = column.dataset.status;
+  const task = tasks.find((item) => String(item.id) === taskId);
+
+  clearDragHighlights();
+  if (
+    !task ||
+    taskId !== draggedTaskId ||
+    !statuses.includes(task.status) ||
+    !statuses.includes(targetStatus) ||
+    task.status === targetStatus
+  ) {
+    draggedTaskId = null;
+    return;
+  }
+
+  task.status = targetStatus;
+  draggedTaskId = null;
+  saveTasks();
+  render();
+  showToast(`Task moved to ${targetStatus === 'todo' ? 'To Do' : targetStatus === 'doing' ? 'In Progress' : 'Done'}.`);
+});
+
+board.addEventListener('dragend', () => {
+  draggedTaskId = null;
+  clearDragHighlights();
+});
+
+function clearDragHighlights() {
+  clearDropHighlights();
+  board.querySelectorAll('.is-dragging').forEach((card) => {
+    card.classList.remove('is-dragging');
+  });
+}
+
+function clearDropHighlights() {
+  board.querySelectorAll('.is-drag-over').forEach((column) => {
+    column.classList.remove('is-drag-over');
+  });
+}
 
 document.querySelector('.dialog-close').addEventListener('click', () => taskDialog.close());
 document.querySelector('.dialog-cancel').addEventListener('click', () => taskDialog.close());

@@ -124,7 +124,8 @@
 
       <section class="kanban-board" aria-label="Task board">
         <p class="search-empty" role="status" hidden>No tasks match your search.</p>
-        <section class="board-column todo-column" aria-labelledby="todo-heading">
+        <p class="visually-hidden" id="drag-help">You can move tasks with the Move Left and Move Right buttons; dragging is optional.</p>
+        <section class="board-column todo-column" data-status="todo" aria-labelledby="todo-heading" aria-describedby="drag-help">
           <header class="column-header">
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
@@ -136,7 +137,7 @@
           <div class="task-list" data-task-list="todo" aria-live="polite"></div>
         </section>
 
-        <section class="board-column progress-column" aria-labelledby="progress-heading">
+        <section class="board-column progress-column" data-status="doing" aria-labelledby="progress-heading" aria-describedby="drag-help">
           <header class="column-header">
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
@@ -148,7 +149,7 @@
           <div class="task-list" data-task-list="doing" aria-live="polite"></div>
         </section>
 
-        <section class="board-column done-column" aria-labelledby="done-heading">
+        <section class="board-column done-column" data-status="done" aria-labelledby="done-heading" aria-describedby="drag-help">
           <header class="column-header">
             <div class="column-title-group">
               <span class="column-indicator" aria-hidden="true"></span>
